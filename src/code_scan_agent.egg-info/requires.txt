@@ -1,0 +1,10 @@
+PyYAML>=6.0.1
+
+[anthropic]
+anthropic>=0.25.0
+
+[dev]
+pytest>=8.0.0
+
+[openai]
+openai>=1.0.0

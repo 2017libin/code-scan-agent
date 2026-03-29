@@ -1,0 +1,77 @@
+[
+  {
+    "task_id": "task-0001",
+    "interface_id": "iface-af03206e1200",
+    "requested_categories": [
+      "authorization"
+    ],
+    "target": {
+      "method": "GET",
+      "path": "/health",
+      "file_path": "app/main.py",
+      "line": 12
+    },
+    "status": "completed",
+    "scanner_ids": [
+      "authorization"
+    ],
+    "completed_scanners": [
+      "authorization"
+    ],
+    "retry_count": 0,
+    "last_error": null,
+    "started_at": "2026-03-29T12:06:09.833298Z",
+    "updated_at": "2026-03-29T12:06:09.837679Z",
+    "completed_at": "2026-03-29T12:06:09.837679Z"
+  },
+  {
+    "task_id": "task-0002",
+    "interface_id": "iface-bfefc6e07608",
+    "requested_categories": [
+      "authorization"
+    ],
+    "target": {
+      "method": "GET",
+      "path": "/api/users/{user_id}",
+      "file_path": "app/main.py",
+      "line": 17
+    },
+    "status": "verified",
+    "scanner_ids": [
+      "authorization"
+    ],
+    "completed_scanners": [
+      "authorization"
+    ],
+    "retry_count": 0,
+    "last_error": null,
+    "started_at": "2026-03-29T12:06:09.838754Z",
+    "updated_at": "2026-03-29T12:06:09.847424Z",
+    "completed_at": "2026-03-29T12:06:09.840974Z"
+  },
+  {
+    "task_id": "task-0003",
+    "interface_id": "iface-0bc23005454e",
+    "requested_categories": [
+      "authorization"
+    ],
+    "target": {
+      "method": "POST",
+      "path": "/api/users/{user_id}/roles",
+      "file_path": "app/main.py",
+      "line": 22
+    },
+    "status": "verified",
+    "scanner_ids": [
+      "authorization"
+    ],
+    "completed_scanners": [
+      "authorization"
+    ],
+    "retry_count": 0,
+    "last_error": null,
+    "started_at": "2026-03-29T12:06:09.841410Z",
+    "updated_at": "2026-03-29T12:06:09.847071Z",
+    "completed_at": "2026-03-29T12:06:09.844030Z"
+  }
+]

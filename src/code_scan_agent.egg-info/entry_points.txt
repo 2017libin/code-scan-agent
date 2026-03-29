@@ -1,0 +1,2 @@
+[console_scripts]
+code-scan = code_scan_agent.cli:main

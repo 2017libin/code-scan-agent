@@ -1,0 +1,14 @@
+{
+  "kind": "discovery",
+  "path": "/home/lb/source/learn-claude-code/code-scan-agent/scripts/discover_interfaces.py",
+  "confidence": 1.0,
+  "reason": "capability metadata present; languages matched: python; frameworks matched: fastapi; route styles matched: decorator",
+  "source": "scripts",
+  "input_mode": "source_scan",
+  "matched_frameworks": [
+    "fastapi"
+  ],
+  "matched_route_styles": [
+    "decorator"
+  ]
+}

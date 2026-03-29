@@ -1,0 +1,23 @@
+{
+  "confidence": 0.85,
+  "languages": [
+    "python"
+  ],
+  "frameworks": [
+    "fastapi"
+  ],
+  "route_styles": [
+    "decorator"
+  ],
+  "api_entrypoints": [
+    "app/main.py"
+  ],
+  "openapi_sources": [],
+  "service_roots": [
+    "app"
+  ],
+  "evidence": [
+    "app/main.py: imports fastapi",
+    "app/main.py:12 route decorator detected"
+  ]
+}

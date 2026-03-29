@@ -1,0 +1,41 @@
+[
+  {
+    "interface_id": "iface-af03206e1200",
+    "method": "GET",
+    "path": "/health",
+    "file_path": "app/main.py",
+    "line": 12,
+    "name": "health",
+    "module": "app.main",
+    "framework": "fastapi",
+    "handler": "health",
+    "auth_hint": null,
+    "input_schema_hint": null
+  },
+  {
+    "interface_id": "iface-bfefc6e07608",
+    "method": "GET",
+    "path": "/api/users/{user_id}",
+    "file_path": "app/main.py",
+    "line": 17,
+    "name": "read_user",
+    "module": "app.main",
+    "framework": "fastapi",
+    "handler": "read_user",
+    "auth_hint": "Depends",
+    "input_schema_hint": null
+  },
+  {
+    "interface_id": "iface-0bc23005454e",
+    "method": "POST",
+    "path": "/api/users/{user_id}/roles",
+    "file_path": "app/main.py",
+    "line": 22,
+    "name": "update_user_role",
+    "module": "app.main",
+    "framework": "fastapi",
+    "handler": "update_user_role",
+    "auth_hint": "Depends",
+    "input_schema_hint": null
+  }
+]

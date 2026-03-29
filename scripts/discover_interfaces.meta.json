@@ -1,0 +1,18 @@
+{
+  "kind": "discovery",
+  "input_mode": "source_scan",
+  "languages": [
+    "python"
+  ],
+  "frameworks": [
+    "fastapi",
+    "flask",
+    "django",
+    "drf"
+  ],
+  "route_styles": [
+    "decorator",
+    "urlpatterns",
+    "router"
+  ]
+}

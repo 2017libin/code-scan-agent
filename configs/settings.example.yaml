@@ -1,0 +1,22 @@
+llm:
+  # code-scan-agent only supports provider=openai.
+  # Set llm.api_key or export OPENAI_API_KEY before running the CLI.
+  # For OpenAI-compatible gateways, keep provider=openai and set base_url.
+  provider: openai
+  model: glm-5
+  verifier_model: glm-5
+  api_key:
+  base_url:
+  temperature: 0.1
+
+runtime:
+  max_concurrency: 1
+  command_timeout_seconds: 120
+  llm_timeout_seconds: 180
+  max_retries: 2
+  online_preflight_enabled: true
+  budget_high_cost_threshold: 120
+
+scan:
+  default_categories:
+    - authorization

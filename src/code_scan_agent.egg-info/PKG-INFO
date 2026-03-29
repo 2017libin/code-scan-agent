@@ -1,0 +1,127 @@
+Metadata-Version: 2.4
+Name: code-scan-agent
+Version: 0.1.0
+Summary: Artifact-first scaffold for the code-scan v1 pipeline.
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: PyYAML>=6.0.1
+Provides-Extra: anthropic
+Requires-Dist: anthropic>=0.25.0; extra == "anthropic"
+Provides-Extra: openai
+Requires-Dist: openai>=1.0.0; extra == "openai"
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+
+# Code Scan Agent
+
+This directory contains the standalone `code-scan` v1 implementation workspace.
+
+## Status
+
+- `P1` through `P7` are completed for the v1 MVP path.
+- The default provider is `mock`, so the full pipeline can run offline without API keys.
+- `anthropic` is now available as an optional online provider when the extra dependency and API key are present.
+- `openai` is now available as an optional OpenAI-compatible provider.
+- `dashscope` is treated as an alias of the OpenAI-compatible provider path.
+
+## Repository Layout
+
+The project keeps all runtime artifacts under fixed directories:
+
+- `configs/` stores settings files.
+- `prompts/scanners/` stores scanner prompts and registry inputs.
+- `scripts/` stores discovery scripts and capability metadata.
+- `artifacts/generated/` stores any generated helper files.
+- `artifacts/runs/<scan_id>/` stores one scan run and its full artifact chain.
+
+Each completed run is expected to produce:
+
+- `scanner_registry.json`
+- `architecture_profile.json`
+- `script_match.json`
+- `interfaces.json`
+- `validation_report.json`
+- `tasks.json`
+- `task_facts.jsonl`
+- `findings.raw.jsonl`
+- `findings.candidates.json`
+- `findings.final.jsonl`
+- `run_state.json`
+- `events.jsonl`
+- `summary.json`
+
+## CLI Usage
+
+Run the pipeline locally from this directory:
+
+```bash
+PYTHONPATH=src python3 -m code_scan_agent.cli scan \
+  --project-root tests/fixtures/apps/fastapi_auth_demo \
+  --categories authorization \
+  --scan-id demo-fastapi-auth
+```
+
+```bash
+PYTHONPATH=src python3 -m code_scan_agent.cli resume --scan-id demo-fastapi-auth
+```
+
+```bash
+PYTHONPATH=src python3 -m code_scan_agent.cli verify --scan-id demo-fastapi-auth
+```
+
+To enable the optional Anthropic provider:
+
+```bash
+python3 -m pip install -e '.[anthropic]'
+```
+
+```yaml
+llm:
+  provider: anthropic
+  model: claude-3-5-haiku-latest
+  verifier_model: claude-3-5-sonnet-latest
+  api_key:
+```
+
+If `llm.api_key` is empty, the app will also look for `ANTHROPIC_API_KEY`. When neither is available, it safely falls back to `mock`.
+
+To enable the optional OpenAI-compatible provider:
+
+```bash
+python3 -m pip install -e '.[openai]'
+```
+
+```yaml
+llm:
+  provider: openai
+  model: glm-5
+  verifier_model: glm-5
+  api_key:
+  base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+```
+
+If `llm.api_key` is empty, the app will also look for `OPENAI_API_KEY`. When the SDK dependency or credential is missing, it safely falls back to `mock`. If you prefer the legacy config value, `provider: dashscope` now routes through the same OpenAI-compatible provider implementation.
+
+You can install multiple provider extras together:
+
+```bash
+python3 -m pip install -e '.[anthropic,openai]'
+```
+
+## Validation
+
+Recommended validation commands:
+
+```bash
+python3 -m unittest discover -s tests/unit -q
+```
+
+```bash
+python3 -m pytest tests/unit tests/integration -q --capture=no
+```
+
+If you are using the recommended Conda environment from the spec, replace `python3` with:
+
+```bash
+/home/lb/miniconda3/bin/conda run -n code-scan-agent python
+```

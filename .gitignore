@@ -1,0 +1,6 @@
+__pycache__/
+# artifacts/
+configs/settings.yaml
+artifacts/runs/*
+!artifacts/runs/manual-fastapi-auth/
+!artifacts/runs/manual-fastapi-auth/**

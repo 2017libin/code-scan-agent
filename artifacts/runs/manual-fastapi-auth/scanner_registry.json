@@ -1,0 +1,8 @@
+[
+  {
+    "scanner_id": "authorization",
+    "name": "authorization",
+    "description": "检查接口是否存在鉴权缺失、对象级授权缺失或越权风险",
+    "prompt_path": "/home/lb/source/learn-claude-code/code-scan-agent/prompts/scanners/authorization.md"
+  }
+]

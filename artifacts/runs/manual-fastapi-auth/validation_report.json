@@ -1,0 +1,14 @@
+{
+  "sampled_files": [
+    "app/main.py",
+    "app/__init__.py"
+  ],
+  "checked_interfaces": 3,
+  "matched": 3,
+  "mismatched": 0,
+  "missing": 0,
+  "extra": 0,
+  "precision": 1.0,
+  "recall_hint": 1.0,
+  "needs_regeneration": false
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "candidate_id": "cand-815538ac4c64474e",
+    "scan_id": "manual-fastapi-auth",
+    "interface_id": "iface-0bc23005454e",
+    "category": "authorization",
+    "normalized_title": "接口缺少对象级授权校验",
+    "scanner_ids": [
+      "authorization"
+    ],
+    "raw_finding_ids": [
+      "raw-0047f6354ffab27b"
+    ],
+    "evidence_ids": [
+      "54126f5bdd5b1555",
+      "a7ecb563332829a2",
+      "5970bbeaf6e5dcf2"
+    ],
+    "title": "接口缺少对象级授权校验",
+    "summary": "POST /api/users/{user_id}/roles 直接接收资源标识参数 user_id，但当前 facts 中未发现把调用主体与目标资源做归属比对的逻辑。",
+    "severity": "high",
+    "verdicts": [
+      "suspicious"
+    ],
+    "evidence": [
+      "接口入口函数 (app/main.py:22-23)",
+      "鉴权与主体信息的主要入口函数 (app/main.py:22-23)",
+      "函数参数中存在框架依赖注入形式的主体来源 (app/main.py:22-23)"
+    ],
+    "source_files": [
+      "app/main.py:22"
+    ]
+  },
+  {
+    "candidate_id": "cand-7517ec087c64fbff",
+    "scan_id": "manual-fastapi-auth",
+    "interface_id": "iface-bfefc6e07608",
+    "category": "authorization",
+    "normalized_title": "接口缺少对象级授权校验",
+    "scanner_ids": [
+      "authorization"
+    ],
+    "raw_finding_ids": [
+      "raw-4b15da89fd1345d2"
+    ],
+    "evidence_ids": [
+      "e7ccebe85141d587",
+      "a40726eb6931a058",
+      "4d5daca2b27530aa"
+    ],
+    "title": "接口缺少对象级授权校验",
+    "summary": "GET /api/users/{user_id} 直接接收资源标识参数 user_id，但当前 facts 中未发现把调用主体与目标资源做归属比对的逻辑。",
+    "severity": "high",
+    "verdicts": [
+      "suspicious"
+    ],
+    "evidence": [
+      "接口入口函数 (app/main.py:17-18)",
+      "鉴权与主体信息的主要入口函数 (app/main.py:17-18)",
+      "函数参数中存在框架依赖注入形式的主体来源 (app/main.py:17-18)"
+    ],
+    "source_files": [
+      "app/main.py:17"
+    ]
+  }
+]

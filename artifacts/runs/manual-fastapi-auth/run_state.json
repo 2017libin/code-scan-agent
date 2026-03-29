@@ -1,0 +1,19 @@
+{
+  "scan_id": "manual-fastapi-auth",
+  "status": "completed",
+  "current_phase": "completed",
+  "completed_phases": [
+    "created",
+    "discovering",
+    "planning",
+    "scanning",
+    "aggregating",
+    "verifying"
+  ],
+  "last_successful_checkpoint": "findings.final.jsonl",
+  "last_event_id": "evt-0024",
+  "last_error": null,
+  "started_at": "2026-03-29T12:06:09.770023Z",
+  "updated_at": "2026-03-29T12:06:09.847723Z",
+  "finished_at": "2026-03-29T12:06:09.847723Z"
+}
